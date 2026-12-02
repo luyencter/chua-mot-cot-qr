@@ -6,19 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Khám phá Chùa Một Cột – biểu tượng văn hóa lịch sử ngàn năm của Hà Nội">
   <title>Chùa Một Cột – Hà Nội</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E2723'/%3E%3Cpath d='M32 14c-6 8-9 18-5 28 2 5 5 8 5 8s3-3 5-8c4-10 1-20-5-28z' fill='%23FFF8E7'/%3E%3Cpath d='M32 50c-10-4-16-12-16-22 6 3 12 9 16 22zm0 0c10-4 16-12 16-22-6 3-12 9-16 22z' fill='%23E8D48B'/%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Noto Serif & Noto Sans cho tiếng Việt -->
+  <!-- Google Fonts: tải bất đồng bộ (không chặn render) & chỉ lấy các độ đậm thực dùng -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;700&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&display=swap">
+  </noscript>
 
   <!-- CSS chính -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=perf1">
+  <!-- Bật hoạt ảnh hoa sen (không có JS thì hoa hiển thị tĩnh ở trạng thái đã nở) -->
+  <script>document.documentElement.classList.add('lotus-js');</script>
 
-  <!-- Ưu tiên tải ảnh banner (LCP) – không lazy-load -->
-  <link rel="preload" as="image" href="assets/images/hero-chua-mot-cot.webp" type="image/webp" fetchpriority="high">
+  <!-- Ưu tiên tải sớm ảnh nền Hero (LCP) theo đúng kích thước thiết bị -->
+  <link rel="preload" as="image"
+    imagesrcset="assets/images/hero-chua-mot-cot-mobile.webp 640w, assets/images/hero-chua-mot-cot-desktop.webp 1120w"
+    imagesizes="100vw" type="image/webp" fetchpriority="high">
 </head>
 
 <body>
@@ -56,18 +66,387 @@
 
   <!-- ============================================================
        SECTION 1: TRANG CHỦ (Hero Section)
-       - Ảnh lớn Chùa Một Cột, tiêu đề, lời giới thiệu
+       - Biểu tượng hoa sen Liên Hoa Đài nở và xoay nhẹ làm tâm điểm
        ============================================================ -->
   <section class="hero" id="trang-chu">
+    <!-- Ảnh nền Hero tối ưu theo kích thước thiết bị (LCP ưu tiên cao) -->
+    <picture class="hero__bg-picture" aria-hidden="true">
+      <source media="(max-width: 767px)" srcset="assets/images/hero-chua-mot-cot-mobile.webp" type="image/webp">
+      <source srcset="assets/images/hero-chua-mot-cot-desktop.webp" type="image/webp">
+      <img class="hero__bg" src="assets/images/hero-chua-mot-cot-mobile.webp" alt="" width="1120" height="840"
+        fetchpriority="high" decoding="async">
+    </picture>
     <div class="hero__overlay"></div>
+    <!-- Khung viền di sản mảnh tạo bố cục cân đối hai bên -->
+    <div class="hero__frame" aria-hidden="true">
+      <span class="hero__corner hero__corner--tl"></span>
+      <span class="hero__corner hero__corner--tr"></span>
+      <span class="hero__corner hero__corner--bl"></span>
+      <span class="hero__corner hero__corner--br"></span>
+    </div>
     <div class="hero__content">
-      <h1 class="hero__title animate-on-scroll">Chùa Một Cột</h1>
-      <p class="hero__subtitle animate-on-scroll">Biểu tượng văn hóa ngàn năm giữa lòng Hà Nội</p>
-      <p class="hero__description animate-on-scroll">
-        Được xây dựng từ thời nhà Lý, Chùa Một Cột là một trong những công trình kiến trúc
-        độc đáo nhất Việt Nam – nơi lưu giữ câu chuyện lịch sử và tâm linh hàng nghìn năm.
-      </p>
-      <a href="#gioi-thieu" class="hero__cta animate-on-scroll">Khám phá ngay</a>
+      <!-- Hoa sen: nụ khép kín → từng cánh bung nở → vòng hoa văn & hoa xoay nhẹ -->
+      <div class="hero-lotus" aria-hidden="true">
+        <div class="hero-lotus__aura"></div>
+
+        <!-- Pháp trận Phật Quang Liên Hoa (Kiểu A) + Quang Luân 3D Đa Trục (Kiểu C) -->
+        <div class="hero-lotus__halo-wrap">
+          <!-- Mặt phẳng chính: Vòng Phật Quang Liên Hoa đa tầng quay ngược chiều -->
+          <svg class="hero-lotus__halo" viewBox="-150 -150 300 300" width="300" height="300"
+            xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <linearGradient id="hlHaloGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF7DC" />
+                <stop offset="45%" stop-color="#E8D48B" />
+                <stop offset="100%" stop-color="#B9923B" />
+              </linearGradient>
+              <radialGradient id="hlOrbGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+                <stop offset="40%" stop-color="#FFEBA8" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#C8A951" stop-opacity="0" />
+              </radialGradient>
+              <!-- Cánh sen cách điệu cho vòng Phật Quang ngoài -->
+              <path id="hlHaloArch" d="M -16,-116 C -14,-127 -6,-134 0,-140 C 6,-134 14,-127 16,-116" />
+              <!-- Họa tiết thoi cổ cho vòng giữa -->
+              <path id="hlHaloDiamond" d="M 0,-105 L 3.4,-100 L 0,-95 L -3.4,-100 Z" />
+            </defs>
+
+            <!-- Tầng 1 (Ngoài cùng): Vòm cánh sen Phật Quang 12 cánh + viền kép vàng kim -->
+            <g class="hl-ring hl-ring--lotus">
+              <circle cx="0" cy="0" r="120" fill="none" stroke="url(#hlHaloGold)" stroke-width="0.9" opacity="0.52" />
+              <circle cx="0" cy="0" r="115" fill="none" stroke="rgba(232, 212, 139, 0.34)" stroke-width="0.65"
+                stroke-dasharray="3 5" />
+              <g fill="rgba(232, 212, 139, 0.06)" stroke="url(#hlHaloGold)" stroke-width="0.85" opacity="0.72">
+                <use href="#hlHaloArch" transform="rotate(0)" />
+                <use href="#hlHaloArch" transform="rotate(30)" />
+                <use href="#hlHaloArch" transform="rotate(60)" />
+                <use href="#hlHaloArch" transform="rotate(90)" />
+                <use href="#hlHaloArch" transform="rotate(120)" />
+                <use href="#hlHaloArch" transform="rotate(150)" />
+                <use href="#hlHaloArch" transform="rotate(180)" />
+                <use href="#hlHaloArch" transform="rotate(210)" />
+                <use href="#hlHaloArch" transform="rotate(240)" />
+                <use href="#hlHaloArch" transform="rotate(270)" />
+                <use href="#hlHaloArch" transform="rotate(300)" />
+                <use href="#hlHaloArch" transform="rotate(330)" />
+              </g>
+              <!-- 12 chấm ngọc vàng ở đỉnh cánh sen -->
+              <g fill="#FFF4CC" opacity="0.78">
+                <circle cx="0" cy="-140" r="1.4" transform="rotate(0)" />
+                <circle cx="0" cy="-140" r="1.1" transform="rotate(30)" />
+                <circle cx="0" cy="-140" r="1.4" transform="rotate(60)" />
+                <circle cx="0" cy="-140" r="1.1" transform="rotate(90)" />
+                <circle cx="0" cy="-140" r="1.4" transform="rotate(120)" />
+                <circle cx="0" cy="-140" r="1.1" transform="rotate(150)" />
+                <circle cx="0" cy="-140" r="1.4" transform="rotate(180)" />
+                <circle cx="0" cy="-140" r="1.1" transform="rotate(210)" />
+                <circle cx="0" cy="-140" r="1.4" transform="rotate(240)" />
+                <circle cx="0" cy="-140" r="1.1" transform="rotate(270)" />
+                <circle cx="0" cy="-140" r="1.4" transform="rotate(300)" />
+                <circle cx="0" cy="-140" r="1.1" transform="rotate(330)" />
+              </g>
+            </g>
+
+            <!-- Tầng 2 (Giữa): Hoa văn cổ điển xoay ngược chiều -->
+            <g class="hl-ring hl-ring--mid">
+              <circle cx="0" cy="0" r="103" fill="none" stroke="rgba(232, 212, 139, 0.32)" stroke-width="0.7"
+                stroke-dasharray="12 6 2 6" />
+              <circle cx="0" cy="0" r="96" fill="none" stroke="rgba(255, 248, 231, 0.22)" stroke-width="0.6" />
+              <g fill="rgba(232, 212, 139, 0.58)" stroke="rgba(255, 248, 231, 0.45)" stroke-width="0.45">
+                <use href="#hlHaloDiamond" transform="rotate(0)" />
+                <use href="#hlHaloDiamond" transform="rotate(45)" />
+                <use href="#hlHaloDiamond" transform="rotate(90)" />
+                <use href="#hlHaloDiamond" transform="rotate(135)" />
+                <use href="#hlHaloDiamond" transform="rotate(180)" />
+                <use href="#hlHaloDiamond" transform="rotate(225)" />
+                <use href="#hlHaloDiamond" transform="rotate(270)" />
+                <use href="#hlHaloDiamond" transform="rotate(315)" />
+              </g>
+            </g>
+
+            <!-- Tầng 3 (Trong): Vòng tia Phật quang mảnh tỏa nhẹ quanh tâm -->
+            <g class="hl-ring hl-ring--rays" stroke="rgba(255, 246, 216, 0.34)" stroke-linecap="round">
+              <circle cx="0" cy="0" r="82" fill="none" stroke="rgba(232, 212, 139, 0.24)" stroke-width="0.6"
+                stroke-dasharray="1.5 6" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(0)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(15)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(30)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(45)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(60)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(75)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(90)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(105)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(120)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(135)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(150)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(165)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(180)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(195)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(210)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(225)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(240)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(255)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(270)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(285)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(300)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(315)" />
+              <line x1="0" y1="-68" x2="0" y2="-80" stroke-width="0.85" transform="rotate(330)" />
+              <line x1="0" y1="-71" x2="0" y2="-79" stroke-width="0.6" transform="rotate(345)" />
+            </g>
+          </svg>
+
+          <!-- Quỹ đạo 3D nghiêng trục 1 (xoay thuận chiều kèm điểm sáng vàng chạy dọc quỹ đạo) -->
+          <div class="hero-lotus__orbit hero-lotus__orbit--1">
+            <svg class="hero-lotus__orbit-svg" viewBox="-150 -150 300 300" width="300" height="300"
+              xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <g class="hl-orbit-spin hl-orbit-spin--cw">
+                <circle cx="0" cy="0" r="132" fill="none" stroke="rgba(232, 212, 139, 0.52)" stroke-width="1.2" />
+                <circle cx="0" cy="0" r="126" fill="none" stroke="rgba(255, 248, 231, 0.24)" stroke-width="0.7"
+                  stroke-dasharray="18 10" />
+                <circle cx="0" cy="-132" r="7" fill="url(#hlOrbGlow)" />
+                <circle cx="0" cy="-132" r="2.2" fill="#FFFFFF" />
+                <circle cx="114.3" cy="66" r="5.5" fill="url(#hlOrbGlow)" />
+                <circle cx="114.3" cy="66" r="1.8" fill="#FFF6D6" />
+                <circle cx="-114.3" cy="66" r="5.5" fill="url(#hlOrbGlow)" />
+                <circle cx="-114.3" cy="66" r="1.8" fill="#FFF6D6" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Quỹ đạo 3D nghiêng trục 2 (ngược góc & xoay ngược chiều tạo chiều sâu đa trục) -->
+          <div class="hero-lotus__orbit hero-lotus__orbit--2">
+            <svg class="hero-lotus__orbit-svg" viewBox="-150 -150 300 300" width="300" height="300"
+              xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <g class="hl-orbit-spin hl-orbit-spin--ccw">
+                <circle cx="0" cy="0" r="138" fill="none" stroke="rgba(255, 246, 216, 0.42)" stroke-width="1"
+                  stroke-dasharray="28 8 4 8" />
+                <circle cx="138" cy="0" r="6.5" fill="url(#hlOrbGlow)" />
+                <circle cx="138" cy="0" r="2" fill="#FFFFFF" />
+                <circle cx="-138" cy="0" r="6.5" fill="url(#hlOrbGlow)" />
+                <circle cx="-138" cy="0" r="2" fill="#FFF6D6" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-lotus__turn">
+          <svg class="hero-lotus__svg" viewBox="-112 -102 224 142" width="276" height="175"
+            xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <!-- Cánh phía trước (trắng ngà – vàng kem chủ đạo) -->
+              <linearGradient id="hlFront" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#C69D44" />
+                <stop offset="0.24" stop-color="#EBD494" />
+                <stop offset="0.64" stop-color="#FCF3DD" />
+                <stop offset="1" stop-color="#FFFFFF" />
+              </linearGradient>
+
+              <!-- Cánh phía trước có phớt hồng sen cực nhẹ ở chóp cánh -->
+              <linearGradient id="hlFrontBlush" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#C89F46" />
+                <stop offset="0.24" stop-color="#EBD496" />
+                <stop offset="0.62" stop-color="#FDF4DF" />
+                <stop offset="0.86" stop-color="#FFF9F3" />
+                <stop offset="1" stop-color="#F6D5D9" />
+              </linearGradient>
+
+              <!-- Cánh phía sau (tối ấm hơn tạo khối 3D tự nhiên) -->
+              <linearGradient id="hlBack" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#9E7932" />
+                <stop offset="0.3" stop-color="#D5B76E" />
+                <stop offset="0.72" stop-color="#EFE0B9" />
+                <stop offset="0.92" stop-color="#FAF3E2" />
+                <stop offset="1" stop-color="#F5DFE0" />
+              </linearGradient>
+
+              <!-- Phủ ánh sáng & độ cong 3D trên mặt cánh -->
+              <linearGradient id="hlShade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7E5B1E" stop-opacity="0.30" />
+                <stop offset="0.32" stop-color="#FFFFFF" stop-opacity="0.06" />
+                <stop offset="0.52" stop-color="#FFFFFF" stop-opacity="0.28" />
+                <stop offset="0.72" stop-color="#FFFFFF" stop-opacity="0.04" />
+                <stop offset="1" stop-color="#7E5B1E" stop-opacity="0.22" />
+              </linearGradient>
+
+              <!-- Đài sen & lá sen xanh lá đậm -->
+              <linearGradient id="hlGreen" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#112E15" />
+                <stop offset="0.55" stop-color="#205227" />
+                <stop offset="1" stop-color="#3B783E" />
+              </linearGradient>
+              <radialGradient id="hlPadGrad" cx="42%" cy="38%" r="65%">
+                <stop offset="0" stop-color="#3E7C41" />
+                <stop offset="0.6" stop-color="#225428" />
+                <stop offset="1" stop-color="#123016" />
+              </radialGradient>
+              <linearGradient id="hlPod" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#EED77E" />
+                <stop offset="1" stop-color="#8A9638" />
+              </linearGradient>
+
+              <!-- Dáng cánh sen bách diệp: bầu cánh đầy đặn, cong mềm mại, chóp nhọn dịu -->
+              <path id="hlShape"
+                d="M0,0 C-19,-10 -28,-33 -22,-57 C-17,-73 -8,-83 0,-89 C8,-83 17,-73 22,-57 C28,-33 19,-10 0,0Z" />
+              <!-- Gân cánh mờ hình quạt tạo cảm giác lụa mềm 3D -->
+              <g id="hlVeins" fill="none" stroke-linecap="round">
+                <path d="M0,-6 C0,-30 0,-58 0,-81" stroke="rgba(255,255,255,0.52)" stroke-width="0.65" />
+                <path d="M-2,-10 C-9,-30 -11,-52 -6,-72" stroke="rgba(194,154,72,0.22)" stroke-width="0.55" />
+                <path d="M2,-10 C9,-30 11,-52 6,-72" stroke="rgba(194,154,72,0.22)" stroke-width="0.55" />
+              </g>
+              <path id="hlSepal"
+                d="M0,0 C-12,-8 -17,-26 -12,-43 C-8,-52 -3,-58 0,-62 C3,-58 8,-52 12,-43 C17,-26 12,-8 0,0Z" />
+            </defs>
+
+            <!-- Gợn nước Hồ Linh Chiểu thật nhẹ -->
+            <ellipse class="hl-ripple" cx="0" cy="27" rx="64" ry="5.5" />
+            <ellipse class="hl-ripple" cx="0" cy="27" rx="38" ry="3.2" />
+
+            <!-- Hai lá sen xanh đậm nhỏ ở phần chân hoa -->
+            <g class="hl-pads">
+              <g transform="translate(-32, 23) rotate(-6)">
+                <path d="M0,0 C-16,-7 -28,-3 -26,4 C-24,11 -6,12 10,8 C18,6 22,2 18,-2 C14,-5 6,-2 0,0Z"
+                  fill="url(#hlPadGrad)" stroke="rgba(232,212,139,0.28)" stroke-width="0.65" />
+                <path d="M-2,2 L-18,3 M-2,2 L-12,7 M-2,2 L10,3" stroke="rgba(232,212,139,0.22)" stroke-width="0.5"
+                  fill="none" />
+              </g>
+              <g transform="translate(32, 23) rotate(6)">
+                <path d="M0,0 C16,-7 28,-3 26,4 C24,11 6,12 -10,8 C-18,6 -22,2 -18,-2 C-14,-5 -6,-2 0,0Z"
+                  fill="url(#hlPadGrad)" stroke="rgba(232,212,139,0.28)" stroke-width="0.65" />
+                <path d="M2,2 L18,3 M2,2 L12,7 M2,2 L-10,3" stroke="rgba(232,212,139,0.22)" stroke-width="0.5"
+                  fill="none" />
+              </g>
+            </g>
+
+            <!-- Cuống sen rút ngắn gọn gàng -->
+            <path class="hl-stem" d="M0,2 C-1.5,10 1.5,18 0,26" />
+
+            <g class="hero-lotus__flower">
+              <!-- Lá đài xanh (ngoài cùng, phía sau) -->
+              <g class="hl-petal"
+                style="--r0:5deg;--r1:-92deg;--tx0:-6px;--tx1:-3px;--ty0:0px;--ty1:3px;--sx0:.58;--sx1:.76;--sy0:.82;--sy1:.74;--d:1.32s">
+                <use href="#hlSepal" fill="url(#hlGreen)" class="hl-edge-green" />
+              </g>
+              <g class="hl-petal"
+                style="--r0:-5deg;--r1:92deg;--tx0:6px;--tx1:3px;--ty0:0px;--ty1:3px;--sx0:.58;--sx1:.76;--sy0:.82;--sy1:.74;--d:1.38s">
+                <use href="#hlSepal" fill="url(#hlGreen)" class="hl-edge-green" />
+              </g>
+
+              <!-- Lớp cánh ngoài – phía sau -->
+              <g class="hl-petal"
+                style="--r0:4.5deg;--r1:-56deg;--tx0:-6px;--tx1:-3px;--ty0:0px;--ty1:-1px;--sx0:.56;--sx1:.96;--sy0:.92;--sy1:.94;--d:1.18s">
+                <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+              <g class="hl-petal"
+                style="--r0:-4.5deg;--r1:56deg;--tx0:6px;--tx1:3px;--ty0:0px;--ty1:-1px;--sx0:.56;--sx1:.96;--sy0:.92;--sy1:.94;--d:1.25s">
+                <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+
+              <!-- Lớp cánh giữa – phía sau -->
+              <g class="hl-petal"
+                style="--r0:3deg;--r1:-34deg;--tx0:-4px;--tx1:-2px;--ty0:0px;--ty1:-2px;--sx0:.52;--sx1:.92;--sy0:.95;--sy1:.98;--d:.88s">
+                <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+              <g class="hl-petal"
+                style="--r0:-3deg;--r1:34deg;--tx0:4px;--tx1:2px;--ty0:0px;--ty1:-2px;--sx0:.52;--sx1:.92;--sy0:.95;--sy1:.98;--d:.95s">
+                <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+
+              <!-- Cánh trung tâm phía sau (đứng thẳng, phớt hồng cực nhẹ ở chóp) -->
+              <g class="hl-petal"
+                style="--r0:0deg;--r1:0deg;--tx0:0px;--tx1:0px;--ty0:0px;--ty1:-3px;--sx0:.48;--sx1:.92;--sy0:.95;--sy1:.96;--d:.7s">
+                <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+
+              <!-- Lớp cánh trong (mở đầu tiên) -->
+              <g class="hl-petal"
+                style="--r0:2deg;--r1:-22deg;--tx0:-3px;--tx1:-1px;--ty0:0px;--ty1:-3px;--sx0:.44;--sx1:.82;--sy0:.88;--sy1:.88;--d:.58s">
+                <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+              <g class="hl-petal"
+                style="--r0:-2deg;--r1:22deg;--tx0:3px;--tx1:1px;--ty0:0px;--ty1:-3px;--sx0:.44;--sx1:.82;--sy0:.88;--sy1:.88;--d:.64s">
+                <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+
+              <!-- Gương sen & nhụy vàng mịn (lộ ra khi cánh trong mở) -->
+              <g class="hl-pod">
+                <g stroke="#F0D06B" stroke-width="0.95" stroke-linecap="round" opacity="0.95">
+                  <path d="M-12,-14 L-20,-27" />
+                  <path d="M-8,-14 L-13,-31" />
+                  <path d="M-3,-14 L-4,-32" />
+                  <path d="M3,-14 L4,-32" />
+                  <path d="M8,-14 L13,-31" />
+                  <path d="M12,-14 L20,-27" />
+                  <path d="M-15,-12 L-24,-21" />
+                  <path d="M15,-12 L24,-21" />
+                </g>
+                <path d="M-13.5,-28 L13.5,-28 L9.5,-11 L-9.5,-11Z" fill="url(#hlPod)" />
+                <ellipse cx="0" cy="-28" rx="13.5" ry="3.8" fill="#DFD46E" stroke="#B8A646" stroke-width="0.6" />
+                <circle cx="-6" cy="-28.4" r="1.05" fill="#7E7A2A" />
+                <circle cx="0" cy="-29.1" r="1.05" fill="#7E7A2A" />
+                <circle cx="6" cy="-28.4" r="1.05" fill="#7E7A2A" />
+                <circle cx="-3" cy="-26.9" r="0.95" fill="#7E7A2A" />
+                <circle cx="3" cy="-26.9" r="0.95" fill="#7E7A2A" />
+              </g>
+
+              <!-- Lớp cánh giữa – phía trước (trắng ngà – vàng kem) -->
+              <g class="hl-petal"
+                style="--r0:3deg;--r1:-42deg;--tx0:-5px;--tx1:-2px;--ty0:0px;--ty1:0px;--sx0:.54;--sx1:1.02;--sy0:.9;--sy1:.92;--d:1.02s">
+                <use href="#hlShape" fill="url(#hlFront)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+              <g class="hl-petal"
+                style="--r0:-3deg;--r1:42deg;--tx0:5px;--tx1:2px;--ty0:0px;--ty1:0px;--sx0:.54;--sx1:1.02;--sy0:.9;--sy1:.92;--d:1.1s">
+                <use href="#hlShape" fill="url(#hlFront)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+
+              <!-- Lớp cánh ngoài – phía trước (xòe rộng mềm mại, phớt hồng cực nhẹ ở chóp) -->
+              <g class="hl-petal"
+                style="--r0:4.5deg;--r1:-70deg;--tx0:-6px;--tx1:-4px;--ty0:0px;--ty1:1px;--sx0:.58;--sx1:1.04;--sy0:.86;--sy1:.84;--d:1.36s">
+                <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+              <g class="hl-petal"
+                style="--r0:-4.5deg;--r1:70deg;--tx0:6px;--tx1:4px;--ty0:0px;--ty1:1px;--sx0:.58;--sx1:1.04;--sy0:.86;--sy1:.84;--d:1.44s">
+                <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+                <use href="#hlVeins" />
+              </g>
+
+              <!-- Cánh chính diện thấp ôm gốc tạo cảm giác hoa sen nở trọn 3D -->
+              <g class="hl-petal"
+                style="--r0:0deg;--r1:0deg;--tx0:0px;--tx1:0px;--ty0:2px;--ty1:2px;--sx0:.56;--sx1:.84;--sy0:.72;--sy1:.52;--d:1.48s">
+                <use href="#hlShape" fill="url(#hlFront)" class="hl-edge" />
+                <use href="#hlShape" fill="url(#hlShade)" />
+              </g>
+
+              <!-- Đế hoa xanh đậm ôm gốc cánh -->
+              <path class="hl-cup" d="M-13,-3 Q0,11 13,-3 Q0,3 -13,-3Z" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="hero__title">Chùa Một Cột</h1>
+      <p class="hero__subtitle">Diên Hựu Tự · Biểu tượng ngàn năm Hà Nội</p>
+      <a href="#gioi-thieu" class="hero__cta">Khám phá ngay ↓</a>
     </div>
   </section>
 
@@ -106,16 +485,17 @@
           </p>
         </div>
 
-        <!-- Ảnh lịch sử Chùa Một Cột -->
-        <div class="gioi-thieu__image-wrap">
+        <!-- Ảnh lịch sử Chùa Một Cột (chỉ tải khi cuộn tới gần) -->
+        <div class="gioi-thieu__image-wrap lazy-media">
           <picture>
-            <source srcset="assets/images/Anh_lich_su_chua_mot_cot.webp" type="image/webp">
-            <img src="assets/images/Anh_lich_su_chua_mot_cot.jpg" alt="Ảnh lịch sử Chùa Một Cột – Hà Nội"
+            <source data-srcset="assets/images/Anh_lich_su_chua_mot_cot.webp" type="image/webp">
+            <img data-src="assets/images/Anh_lich_su_chua_mot_cot.jpg"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1394'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+              alt="Ảnh lịch sử Chùa Một Cột – Hà Nội"
               class="gioi-thieu__img" width="1920" height="1394" loading="lazy" decoding="async">
           </picture>
         </div>
       </div>
-    </div>
     </div>
   </section>
 
@@ -176,15 +556,78 @@
         </div>
       </div>
 
-      <!-- Ảnh kiến trúc chi tiết -->
-      <div class="kien-truc__diagram animate-on-scroll">
+      <!-- Ảnh kiến trúc chi tiết (chỉ tải khi cuộn tới gần) -->
+      <div class="kien-truc__diagram animate-on-scroll lazy-media">
         <figure class="kien-truc__figure">
           <picture>
-            <source srcset="assets/images/Anh_kien_truc_chua_mot_cot.webp" type="image/webp">
-            <img src="assets/images/Anh_kien_truc_chua_mot_cot.jpg" alt="Kiến trúc Chùa Một Cột – Hà Nội"
+            <source data-srcset="assets/images/Anh_kien_truc_chua_mot_cot.webp" type="image/webp">
+            <img data-src="assets/images/Anh_kien_truc_chua_mot_cot.jpg"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1235' height='768'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+              alt="Kiến trúc Chùa Một Cột – Hà Nội"
               class="kien-truc__img" width="1235" height="768" loading="lazy" decoding="async">
           </picture>
         </figure>
+      </div>
+
+      <!-- Có thể bạn chưa biết – thông tin thú vị về Chùa Một Cột -->
+      <div class="fun-facts">
+        <h3 class="fun-facts__title animate-on-scroll">
+          <span class="fun-facts__title-icon">💡</span>
+          Có thể bạn chưa biết
+        </h3>
+        <div class="fun-facts__divider"></div>
+
+        <div class="fun-facts__list">
+          <!-- Thông tin 1: Tên gọi đầy đủ -->
+          <div class="fun-facts__item animate-on-scroll">
+            <span class="fun-facts__number">01</span>
+            <div class="fun-facts__content">
+              <h4>🏷️ Tên gọi đầy đủ</h4>
+              <p>
+                Chùa Một Cột là một phần của quần thể chùa Diên Hựu. Tên đầy đủ của công trình thường được gọi là
+                <strong>chùa Diên Hựu – Một Cột (Liên Hoa Đài)</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Thông tin 2: Cây Bồ đề -->
+          <div class="fun-facts__item animate-on-scroll">
+            <span class="fun-facts__number">02</span>
+            <div class="fun-facts__content">
+              <h4>🌳 Cây Bồ đề</h4>
+              <p>
+                Năm <strong>1958</strong>, Chính phủ Ấn Độ tặng Chủ tịch Hồ Chí Minh một cây Bồ đề,
+                hiện được trồng trong khuôn viên chùa.
+              </p>
+            </div>
+          </div>
+
+          <!-- Thông tin 3: Dấu ấn năm 2012 -->
+          <div class="fun-facts__item animate-on-scroll">
+            <span class="fun-facts__number">03</span>
+            <div class="fun-facts__content">
+              <h4>🏆 Dấu ấn năm 2012</h4>
+              <p>
+                Ngày <strong>10/10/2012</strong>, Tổ chức Kỷ lục châu Á xác lập Chùa Một Cột là công trình
+                có kiến trúc độc đáo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Thông tin 4: Lịch sử phục dựng -->
+          <div class="fun-facts__item animate-on-scroll">
+            <span class="fun-facts__number">04</span>
+            <div class="fun-facts__content">
+              <h4>🏛️ Lịch sử phục dựng</h4>
+              <p>
+                Rạng sáng <strong>11/9/1954</strong>, quân đội Pháp đặt thuốc nổ phá hủy Liên Hoa Đài trước khi rút khỏi
+                Hà Nội.
+                Năm <strong>1955</strong>, kiến trúc sư Nguyễn Bá Lăng chủ trì phục dựng ngôi chùa theo kiểu dáng thời
+                Nguyễn.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -575,8 +1018,8 @@
         Cùng khám phá lịch sử, kiến trúc độc đáo và vẻ đẹp văn hóa của Chùa Một Cột qua những thước phim.
       </p>
 
-      <div class="video__wrapper animate-on-scroll">
-        <video class="video__player" controls preload="metadata" playsinline>
+      <div class="video__wrapper animate-on-scroll lazy-media">
+        <video class="video__player" controls preload="none" playsinline data-poster="assets/images/video-poster.webp">
           <source src="assets/videos/Video.mp4" type="video/mp4">
           Trình duyệt của bạn không hỗ trợ phát video MP4.
         </video>
@@ -641,7 +1084,7 @@
           <p>📚 Bài tập nhóm – Đổi mới sáng tạo</p>
 
           <p>🏫 Trường Đời</p>
-          <p>📧 Liên hệ: phandung@gmail.com</p>
+          <p>📧 Liên hệ: Mai văn Mạnh Lớp QLTT B đang muốn tìm ny FB:https://www.facebook.com/van.manh.443867</p>
         </div>
 
         <div class="footer__links">
@@ -663,8 +1106,8 @@
   <!-- Nút cuộn lên đầu trang -->
   <button class="scroll-top" id="scrollTopBtn" aria-label="Lên đầu trang">⬆</button>
 
-  <!-- JavaScript chính -->
-  <script src="js/script.js"></script>
+  <!-- JavaScript chính (defer để không chặn render) -->
+  <script src="js/script.js?v=perf1" defer></script>
 </body>
 
 </html>

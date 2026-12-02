@@ -32,6 +32,10 @@ function hydrateLazyImage(container) {
     img.src = img.getAttribute('data-src');
     img.removeAttribute('data-src');
   });
+  container.querySelectorAll('video[data-poster]').forEach(function (video) {
+    video.poster = video.getAttribute('data-poster');
+    video.removeAttribute('data-poster');
+  });
 }
 
 // Chờ DOM tải xong trước khi chạy script
@@ -82,8 +86,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  window.addEventListener('scroll', handleNavbarScroll);
-
   /* ==========================================================
      3. NAVBAR – Highlight link đang active theo vị trí cuộn
      ========================================================== */
@@ -112,8 +114,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  window.addEventListener('scroll', highlightActiveLink);
-
   /* ==========================================================
      4. NÚT CUỘN LÊN ĐẦU TRANG (Scroll to Top)
      ========================================================== */
@@ -126,8 +126,6 @@ document.addEventListener('DOMContentLoaded', function () {
       scrollTopBtn.classList.remove('visible');
     }
   }
-
-  window.addEventListener('scroll', toggleScrollTopBtn);
 
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener('click', function () {
@@ -174,7 +172,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var lightboxClose = document.querySelector('.lightbox__close');
   var galleryItems  = document.querySelectorAll('.gallery__item');
 
-  /* Thư viện ảnh: chỉ tải file khi sắp vào viewport, không tải cả 6 ảnh lúc mở trang */
+  /* Chỉ tải ảnh ngoài màn hình đầu tiên & poster video khi người dùng sắp cuộn tới */
+  var lazyContainers = document.querySelectorAll('.gallery__item, .lazy-media');
   if ('IntersectionObserver' in window) {
     var galleryLazyObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -183,13 +182,24 @@ document.addEventListener('DOMContentLoaded', function () {
           galleryLazyObserver.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '150px 0px', threshold: 0.01 });
+    }, { rootMargin: '200px 0px', threshold: 0.01 });
 
-    galleryItems.forEach(function (item) {
+    lazyContainers.forEach(function (item) {
       galleryLazyObserver.observe(item);
     });
   } else {
-    galleryItems.forEach(hydrateLazyImage);
+    lazyContainers.forEach(hydrateLazyImage);
+  }
+
+  /* Tạm dừng hiệu ứng xoay vòng quang luân khi cuộn khỏi Hero Section để tiết kiệm GPU/pin */
+  var heroSection = document.getElementById('trang-chu');
+  if (heroSection && 'IntersectionObserver' in window) {
+    var heroVisibilityObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroSection.classList.toggle('hero--offscreen', !entry.isIntersecting);
+      });
+    }, { threshold: 0.01 });
+    heroVisibilityObserver.observe(heroSection);
   }
 
   // Mở lightbox khi nhấn vào ảnh
@@ -283,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       ticking = true;
     }
-  });
+  }, { passive: true });
 
   /* ==========================================================
      9. ẨM THỰC – Bắt sự kiện lỗi tải ảnh và kích hoạt fallback
@@ -301,4 +311,256 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
 }); // END DOMContentLoaded
+
+/* ==============================================================
+   10. HIỆU ỨNG TUYẾT RƠI NHẸ NHÀNG (Pure Vanilla JS + Canvas)
+   - 1 phần tử <canvas> duy nhất, không tạo nhiều DOM
+   - Giảm số bông tuyết trên tablet/mobile
+   - Tự động tắt khi bật prefers-reduced-motion
+   - Tạm dừng khi ẩn tab và dọn dẹp tài nguyên khi rời trang
+   - Khởi tạo sau khi trang tải xong để không ảnh hưởng ảnh/video
+   ============================================================== */
+(function initGentleSnowfall() {
+  var motionQuery = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+
+  var canvas = null;
+  var ctx = null;
+  var sprite = null;
+  var flakes = [];
+  var rafId = null;
+  var resizeTimer = null;
+  var width = 0;
+  var height = 0;
+  var lastTime = 0;
+  var elapsed = 0;
+  var isRunning = false;
+
+  // Tạo sẵn ảnh bông tuyết nhỏ màu trắng với viền mờ rất nhẹ
+  // giúp tuyết vừa sáng tự nhiên trên nền tối, vừa dịu mắt trên nền vàng kem
+  function createFlakeSprite() {
+    var size = 28;
+    var half = size / 2;
+    var offscreen = document.createElement('canvas');
+    offscreen.width = size;
+    offscreen.height = size;
+    var sctx = offscreen.getContext('2d');
+    if (!sctx) return null;
+
+    // Quầng bóng nhẹ để bông tuyết trắng vẫn thấy rõ dịu dàng trên nền vàng kem (#FFF8E7)
+    var halo = sctx.createRadialGradient(half, half, 3, half, half, half);
+    halo.addColorStop(0, 'rgba(110, 88, 66, 0.34)');
+    halo.addColorStop(0.58, 'rgba(110, 88, 66, 0.14)');
+    halo.addColorStop(1, 'rgba(110, 88, 66, 0)');
+    sctx.fillStyle = halo;
+    sctx.beginPath();
+    sctx.arc(half, half, half, 0, Math.PI * 2);
+    sctx.fill();
+
+    // Lõi bông tuyết màu trắng mềm mại
+    var core = sctx.createRadialGradient(half, half, 0, half, half, half * 0.78);
+    core.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    core.addColorStop(0.68, 'rgba(255, 255, 255, 0.95)');
+    core.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    sctx.fillStyle = core;
+    sctx.beginPath();
+    sctx.arc(half, half, half * 0.78, 0, Math.PI * 2);
+    sctx.fill();
+
+    return offscreen;
+  }
+
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.saveData) return; // Tắt hiệu ứng trang trí nếu bật Tiết kiệm dữ liệu
+
+  var isLowEndDevice = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+    || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+
+  function getTargetFlakeCount(viewportWidth) {
+    var base = viewportWidth < 768 ? 12 : (viewportWidth < 1024 ? 20 : 32);
+    return isLowEndDevice ? Math.max(8, Math.round(base * 0.65)) : base;
+  }
+
+  function createFlake(randomY) {
+    var radius = 2.0 + Math.random() * 2.4; // 2.0px – 4.4px
+    var sizeFactor = (radius - 2.0) / 2.4;  // 0..1 (bông lớn hơn rơi nhanh hơn đôi chút)
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -(radius * 2 + Math.random() * 20),
+      radius: radius,
+      opacity: 0.50 + Math.random() * 0.42, // 0.50 – 0.92
+      vy: 18 + sizeFactor * 18 + Math.random() * 8, // 18 – 44 px/giây (rơi chậm)
+      drift: -3 + Math.random() * 8,        // Gió nhẹ tự nhiên
+      swayAmp: 7 + Math.random() * 13,      // Biên độ đung đưa ngang
+      swaySpeed: 0.45 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2
+    };
+  }
+
+  function syncFlakeCount() {
+    var target = getTargetFlakeCount(width);
+    if (flakes.length < target) {
+      while (flakes.length < target) {
+        flakes.push(createFlake(true));
+      }
+    } else if (flakes.length > target) {
+      flakes.length = target;
+    }
+  }
+
+  function resizeCanvas() {
+    if (!canvas || !ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    syncFlakeCount();
+  }
+
+  function handleResize() {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeCanvas, 150);
+  }
+
+  function renderFrame(timestamp) {
+    if (!isRunning || !ctx) return;
+
+    if (!lastTime) lastTime = timestamp;
+    var dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+    lastTime = timestamp;
+    elapsed += dt;
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += (f.drift + Math.sin(f.phase + elapsed * f.swaySpeed) * f.swayAmp) * dt;
+
+      // Khi rơi quá đáy màn hình, đưa lên đỉnh ở vị trí ngẫu nhiên mới
+      if (f.y > height + f.radius * 3) {
+        f.y = -f.radius * 3;
+        f.x = Math.random() * width;
+      }
+
+      // Cuốn vòng nhẹ khi lệch qua cạnh trái/phải
+      if (f.x > width + f.radius * 3) {
+        f.x = -f.radius * 3;
+      } else if (f.x < -f.radius * 3) {
+        f.x = width + f.radius * 3;
+      }
+
+      ctx.globalAlpha = f.opacity;
+      if (sprite) {
+        var drawSize = f.radius * 3.4;
+        ctx.drawImage(sprite, f.x - drawSize / 2, f.y - drawSize / 2, drawSize, drawSize);
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    rafId = window.requestAnimationFrame(renderFrame);
+  }
+
+  function pauseLoop() {
+    isRunning = false;
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    lastTime = 0;
+  }
+
+  function resumeLoop() {
+    if (isRunning || !canvas || document.hidden) return;
+    if (motionQuery && motionQuery.matches) return;
+    isRunning = true;
+    lastTime = 0;
+    rafId = window.requestAnimationFrame(renderFrame);
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      pauseLoop();
+    } else {
+      resumeLoop();
+    }
+  }
+
+  function destroySnow() {
+    pauseLoop();
+    if (resizeTimer) {
+      clearTimeout(resizeTimer);
+      resizeTimer = null;
+    }
+    window.removeEventListener('resize', handleResize);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    if (canvas && canvas.parentNode) {
+      canvas.parentNode.removeChild(canvas);
+    }
+    canvas = null;
+    ctx = null;
+    sprite = null;
+    flakes = [];
+  }
+
+  function startSnow() {
+    if (canvas || (motionQuery && motionQuery.matches)) return;
+
+    canvas = document.createElement('canvas');
+    canvas.className = 'snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    ctx = canvas.getContext('2d');
+    if (!ctx) {
+      destroySnow();
+      return;
+    }
+
+    sprite = createFlakeSprite();
+    resizeCanvas();
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    resumeLoop();
+  }
+
+  function handleMotionPreferenceChange(e) {
+    if (e.matches) {
+      destroySnow();
+    } else {
+      startSnow();
+    }
+  }
+
+  if (motionQuery) {
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', handleMotionPreferenceChange);
+    } else if (typeof motionQuery.addListener === 'function') {
+      motionQuery.addListener(handleMotionPreferenceChange);
+    }
+  }
+
+  window.addEventListener('pagehide', destroySnow);
+
+  // Khởi tạo nhẹ sau khi DOM sẵn sàng để không ảnh hưởng đến tải ảnh/video
+  function scheduleStart() {
+    if (motionQuery && motionQuery.matches) return;
+    setTimeout(startSnow, 100);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleStart, { once: true });
+  } else {
+    scheduleStart();
+  }
+})();
 
