@@ -21,7 +21,7 @@
   </noscript>
 
   <!-- CSS chính -->
-  <link rel="stylesheet" href="css/style.css?v=perf1">
+  <link rel="stylesheet" href="css/style.css?v=perf2">
   <!-- Bật hoạt ảnh hoa sen (không có JS thì hoa hiển thị tĩnh ở trạng thái đã nở) -->
   <script>document.documentElement.classList.add('lotus-js');</script>
 
@@ -231,7 +231,7 @@
 
         <div class="hero-lotus__turn">
           <svg class="hero-lotus__svg" viewBox="-112 -102 224 142" width="276" height="175"
-            xmlns="http://www.w3.org/2000/svg" focusable="false">
+            shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
               <!-- Cánh phía trước (trắng ngà – vàng kem chủ đạo) -->
               <linearGradient id="hlFront" x1="0" y1="1" x2="0" y2="0">
@@ -323,23 +323,23 @@
             <g class="hero-lotus__flower">
               <!-- Lá đài xanh (ngoài cùng, phía sau) -->
               <g class="hl-petal"
-                style="--r0:5deg;--r1:-92deg;--tx0:-6px;--tx1:-3px;--ty0:0px;--ty1:3px;--sx0:.58;--sx1:.76;--sy0:.82;--sy1:.74;--d:1.32s">
+                style="--r0:5deg;--r1:-92deg;--tx0:-6px;--tx1:-3px;--ty0:0px;--ty1:3px;--sx0:.58;--sx1:.76;--sy0:.82;--sy1:.74;--d:.58s">
                 <use href="#hlSepal" fill="url(#hlGreen)" class="hl-edge-green" />
               </g>
               <g class="hl-petal"
-                style="--r0:-5deg;--r1:92deg;--tx0:6px;--tx1:3px;--ty0:0px;--ty1:3px;--sx0:.58;--sx1:.76;--sy0:.82;--sy1:.74;--d:1.38s">
+                style="--r0:-5deg;--r1:92deg;--tx0:6px;--tx1:3px;--ty0:0px;--ty1:3px;--sx0:.58;--sx1:.76;--sy0:.82;--sy1:.74;--d:.63s">
                 <use href="#hlSepal" fill="url(#hlGreen)" class="hl-edge-green" />
               </g>
 
               <!-- Lớp cánh ngoài – phía sau -->
               <g class="hl-petal"
-                style="--r0:4.5deg;--r1:-56deg;--tx0:-6px;--tx1:-3px;--ty0:0px;--ty1:-1px;--sx0:.56;--sx1:.96;--sy0:.92;--sy1:.94;--d:1.18s">
+                style="--r0:4.5deg;--r1:-56deg;--tx0:-6px;--tx1:-3px;--ty0:0px;--ty1:-1px;--sx0:.56;--sx1:.96;--sy0:.92;--sy1:.94;--d:.50s">
                 <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
               </g>
               <g class="hl-petal"
-                style="--r0:-4.5deg;--r1:56deg;--tx0:6px;--tx1:3px;--ty0:0px;--ty1:-1px;--sx0:.56;--sx1:.96;--sy0:.92;--sy1:.94;--d:1.25s">
+                style="--r0:-4.5deg;--r1:56deg;--tx0:6px;--tx1:3px;--ty0:0px;--ty1:-1px;--sx0:.56;--sx1:.96;--sy0:.92;--sy1:.94;--d:.55s">
                 <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
@@ -347,13 +347,13 @@
 
               <!-- Lớp cánh giữa – phía sau -->
               <g class="hl-petal"
-                style="--r0:3deg;--r1:-34deg;--tx0:-4px;--tx1:-2px;--ty0:0px;--ty1:-2px;--sx0:.52;--sx1:.92;--sy0:.95;--sy1:.98;--d:.88s">
+                style="--r0:3deg;--r1:-34deg;--tx0:-4px;--tx1:-2px;--ty0:0px;--ty1:-2px;--sx0:.52;--sx1:.92;--sy0:.95;--sy1:.98;--d:.32s">
                 <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
               </g>
               <g class="hl-petal"
-                style="--r0:-3deg;--r1:34deg;--tx0:4px;--tx1:2px;--ty0:0px;--ty1:-2px;--sx0:.52;--sx1:.92;--sy0:.95;--sy1:.98;--d:.95s">
+                style="--r0:-3deg;--r1:34deg;--tx0:4px;--tx1:2px;--ty0:0px;--ty1:-2px;--sx0:.52;--sx1:.92;--sy0:.95;--sy1:.98;--d:.37s">
                 <use href="#hlShape" fill="url(#hlBack)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
@@ -361,7 +361,7 @@
 
               <!-- Cánh trung tâm phía sau (đứng thẳng, phớt hồng cực nhẹ ở chóp) -->
               <g class="hl-petal"
-                style="--r0:0deg;--r1:0deg;--tx0:0px;--tx1:0px;--ty0:0px;--ty1:-3px;--sx0:.48;--sx1:.92;--sy0:.95;--sy1:.96;--d:.7s">
+                style="--r0:0deg;--r1:0deg;--tx0:0px;--tx1:0px;--ty0:0px;--ty1:-3px;--sx0:.48;--sx1:.92;--sy0:.95;--sy1:.96;--d:.24s">
                 <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
@@ -369,13 +369,13 @@
 
               <!-- Lớp cánh trong (mở đầu tiên) -->
               <g class="hl-petal"
-                style="--r0:2deg;--r1:-22deg;--tx0:-3px;--tx1:-1px;--ty0:0px;--ty1:-3px;--sx0:.44;--sx1:.82;--sy0:.88;--sy1:.88;--d:.58s">
+                style="--r0:2deg;--r1:-22deg;--tx0:-3px;--tx1:-1px;--ty0:0px;--ty1:-3px;--sx0:.44;--sx1:.82;--sy0:.88;--sy1:.88;--d:.14s">
                 <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
               </g>
               <g class="hl-petal"
-                style="--r0:-2deg;--r1:22deg;--tx0:3px;--tx1:1px;--ty0:0px;--ty1:-3px;--sx0:.44;--sx1:.82;--sy0:.88;--sy1:.88;--d:.64s">
+                style="--r0:-2deg;--r1:22deg;--tx0:3px;--tx1:1px;--ty0:0px;--ty1:-3px;--sx0:.44;--sx1:.82;--sy0:.88;--sy1:.88;--d:.19s">
                 <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
@@ -404,13 +404,13 @@
 
               <!-- Lớp cánh giữa – phía trước (trắng ngà – vàng kem) -->
               <g class="hl-petal"
-                style="--r0:3deg;--r1:-42deg;--tx0:-5px;--tx1:-2px;--ty0:0px;--ty1:0px;--sx0:.54;--sx1:1.02;--sy0:.9;--sy1:.92;--d:1.02s">
+                style="--r0:3deg;--r1:-42deg;--tx0:-5px;--tx1:-2px;--ty0:0px;--ty1:0px;--sx0:.54;--sx1:1.02;--sy0:.9;--sy1:.92;--d:.42s">
                 <use href="#hlShape" fill="url(#hlFront)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
               </g>
               <g class="hl-petal"
-                style="--r0:-3deg;--r1:42deg;--tx0:5px;--tx1:2px;--ty0:0px;--ty1:0px;--sx0:.54;--sx1:1.02;--sy0:.9;--sy1:.92;--d:1.1s">
+                style="--r0:-3deg;--r1:42deg;--tx0:5px;--tx1:2px;--ty0:0px;--ty1:0px;--sx0:.54;--sx1:1.02;--sy0:.9;--sy1:.92;--d:.47s">
                 <use href="#hlShape" fill="url(#hlFront)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
@@ -418,13 +418,13 @@
 
               <!-- Lớp cánh ngoài – phía trước (xòe rộng mềm mại, phớt hồng cực nhẹ ở chóp) -->
               <g class="hl-petal"
-                style="--r0:4.5deg;--r1:-70deg;--tx0:-6px;--tx1:-4px;--ty0:0px;--ty1:1px;--sx0:.58;--sx1:1.04;--sy0:.86;--sy1:.84;--d:1.36s">
+                style="--r0:4.5deg;--r1:-70deg;--tx0:-6px;--tx1:-4px;--ty0:0px;--ty1:1px;--sx0:.58;--sx1:1.04;--sy0:.86;--sy1:.84;--d:.62s">
                 <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
               </g>
               <g class="hl-petal"
-                style="--r0:-4.5deg;--r1:70deg;--tx0:6px;--tx1:4px;--ty0:0px;--ty1:1px;--sx0:.58;--sx1:1.04;--sy0:.86;--sy1:.84;--d:1.44s">
+                style="--r0:-4.5deg;--r1:70deg;--tx0:6px;--tx1:4px;--ty0:0px;--ty1:1px;--sx0:.58;--sx1:1.04;--sy0:.86;--sy1:.84;--d:.68s">
                 <use href="#hlShape" fill="url(#hlFrontBlush)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
                 <use href="#hlVeins" />
@@ -432,7 +432,7 @@
 
               <!-- Cánh chính diện thấp ôm gốc tạo cảm giác hoa sen nở trọn 3D -->
               <g class="hl-petal"
-                style="--r0:0deg;--r1:0deg;--tx0:0px;--tx1:0px;--ty0:2px;--ty1:2px;--sx0:.56;--sx1:.84;--sy0:.72;--sy1:.52;--d:1.48s">
+                style="--r0:0deg;--r1:0deg;--tx0:0px;--tx1:0px;--ty0:2px;--ty1:2px;--sx0:.56;--sx1:.84;--sy0:.72;--sy1:.52;--d:.72s">
                 <use href="#hlShape" fill="url(#hlFront)" class="hl-edge" />
                 <use href="#hlShape" fill="url(#hlShade)" />
               </g>
@@ -757,10 +757,12 @@
       <div class="checkin__list">
         <!-- Điểm check-in 1 -->
         <div class="checkin__item animate-on-scroll">
-          <div class="checkin__image">
+          <div class="checkin__image lazy-media">
             <picture>
-              <source srcset="assets/images/Phia_truoc_ho.webp" type="image/webp">
-              <img src="assets/images/Duy.jpg" alt="Check-in phía trước hồ Linh Chiểu" class="checkin__img" width="1920"
+              <source data-srcset="assets/images/Phia_truoc_ho.webp" type="image/webp">
+              <img data-src="assets/images/Duy.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="Check-in phía trước hồ Linh Chiểu" class="checkin__img" width="1920"
                 height="2560" loading="lazy" decoding="async">
             </picture>
           </div>
@@ -776,10 +778,12 @@
 
         <!-- Điểm check-in 2 -->
         <div class="checkin__item animate-on-scroll">
-          <div class="checkin__image">
+          <div class="checkin__image lazy-media">
             <picture>
-              <source srcset="assets/images/Goc_ho_sen.webp" type="image/webp">
-              <img src="assets/images/Hieu.jpg" alt="Check-in góc hoa sen" class="checkin__img" width="1284"
+              <source data-srcset="assets/images/Goc_ho_sen.webp" type="image/webp">
+              <img data-src="assets/images/Hieu.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="Check-in góc hoa sen" class="checkin__img" width="1284"
                 height="1696" loading="lazy" decoding="async">
             </picture>
           </div>
@@ -795,10 +799,12 @@
 
         <!-- Điểm check-in 3 -->
         <div class="checkin__item animate-on-scroll">
-          <div class="checkin__image">
+          <div class="checkin__image lazy-media">
             <picture>
-              <source srcset="assets/images/Khuon_vien.webp" type="image/webp">
-              <img src="assets/images/Thuy.jpg" alt="Check-in khuôn viên vườn cây" class="checkin__img" width="960"
+              <source data-srcset="assets/images/Khuon_vien.webp" type="image/webp">
+              <img data-src="assets/images/Thuy.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="Check-in khuôn viên vườn cây" class="checkin__img" width="960"
                 height="1280" loading="lazy" decoding="async">
             </picture>
           </div>
@@ -814,10 +820,12 @@
 
         <!-- Điểm check-in 4 -->
         <div class="checkin__item animate-on-scroll">
-          <div class="checkin__image">
+          <div class="checkin__image lazy-media">
             <picture>
-              <source srcset="assets/images/Bac_thang.webp" type="image/webp">
-              <img src="assets/images/Linh.jpg" alt="Check-in bậc thang lên chùa" class="checkin__img" width="639"
+              <source data-srcset="assets/images/Bac_thang.webp" type="image/webp">
+              <img data-src="assets/images/Linh.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="Check-in bậc thang lên chùa" class="checkin__img" width="639"
                 height="649" loading="lazy" decoding="async">
             </picture>
           </div>
@@ -855,10 +863,12 @@
       <div class="food__grid">
         <!-- Quán 1: Phở cuốn Hưng Bền -->
         <div class="food__card animate-on-scroll">
-          <div class="food__image">
+          <div class="food__image lazy-media">
             <picture>
-              <source srcset="assets/images/Am_thuc_1.webp" type="image/webp">
-              <img src="assets/images/Am_thuc_1.jpg" alt="Phở cuốn Hưng Bền" class="food__img" width="960" height="540"
+              <source data-srcset="assets/images/Am_thuc_1.webp" type="image/webp">
+              <img data-src="assets/images/Am_thuc_1.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="Phở cuốn Hưng Bền" class="food__img" width="960" height="540"
                 loading="lazy" decoding="async"
                 onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';">
             </picture>
@@ -891,10 +901,12 @@
 
         <!-- Quán 2: Tuyết Bún Chả 34 -->
         <div class="food__card animate-on-scroll">
-          <div class="food__image">
+          <div class="food__image lazy-media">
             <picture>
-              <source srcset="assets/images/Am_thuc_2.webp" type="image/webp">
-              <img src="assets/images/Am_thuc_2.jpg" alt="Tuyết Bún Chả 34" class="food__img" width="1366" height="911"
+              <source data-srcset="assets/images/Am_thuc_2.webp" type="image/webp">
+              <img data-src="assets/images/Am_thuc_2.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="Tuyết Bún Chả 34" class="food__img" width="1366" height="911"
                 loading="lazy" decoding="async"
                 onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';">
             </picture>
@@ -927,10 +939,12 @@
 
         <!-- Quán 3: Gà tần - Bánh cuốn nóng -->
         <div class="food__card animate-on-scroll">
-          <div class="food__image">
+          <div class="food__image lazy-media">
             <picture>
-              <source srcset="assets/images/Am_thuc_3.webp" type="image/webp">
-              <img src="assets/images/Am_thuc_3.jpg" alt="Gà tần - Bánh cuốn nóng" class="food__img" width="960"
+              <source data-srcset="assets/images/Am_thuc_3.webp" type="image/webp">
+              <img data-src="assets/images/Am_thuc_3.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="Gà tần - Bánh cuốn nóng" class="food__img" width="960"
                 height="960" loading="lazy" decoding="async"
                 onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';">
             </picture>
@@ -963,10 +977,12 @@
 
         <!-- Quán 4: KOTO Văn Miếu -->
         <div class="food__card animate-on-scroll">
-          <div class="food__image">
+          <div class="food__image lazy-media">
             <picture>
-              <source srcset="assets/images/Am_thuc_4.webp" type="image/webp">
-              <img src="assets/images/Am_thuc_4.jpg" alt="KOTO Văn Miếu" class="food__img" width="1290" height="860"
+              <source data-srcset="assets/images/Am_thuc_4.webp" type="image/webp">
+              <img data-src="assets/images/Am_thuc_4.jpg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Crect fill='%23F5EDDA' width='100%25' height='100%25'/%3E%3C/svg%3E"
+                alt="KOTO Văn Miếu" class="food__img" width="1290" height="860"
                 loading="lazy" decoding="async"
                 onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';">
             </picture>
