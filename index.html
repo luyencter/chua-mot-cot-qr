@@ -21,7 +21,7 @@
   </noscript>
 
   <!-- CSS chính -->
-  <link rel="stylesheet" href="css/style.css?v=perf5">
+  <link rel="stylesheet" href="css/style.css?v=perf6">
   <!-- Bật hoạt ảnh hoa sen (không có JS thì hoa hiển thị tĩnh ở trạng thái đã nở) -->
   <script>document.documentElement.classList.add('lotus-js');</script>
 
@@ -1115,14 +1115,22 @@
       <button class="lightbox__close" type="button" aria-label="Đóng">&times;</button>
     </div>
 
-    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button"
-      aria-label="Ảnh trước">&#8249;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Ảnh trước">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
     <div class="lightbox__stage">
       <img class="lightbox__image" id="lightboxImage" src="" alt="">
       <p class="lightbox__caption" id="lightboxCaption"></p>
     </div>
-    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button"
-      aria-label="Ảnh tiếp theo">&#8250;</button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Ảnh tiếp theo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
   </div>
 
   <!-- Cụm nút nổi góc dưới bên phải (Ảnh nhóm + Cuộn lên đầu trang) -->

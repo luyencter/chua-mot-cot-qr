@@ -1129,7 +1129,7 @@ img {
   z-index: 3000;
   align-items: center;
   justify-content: center;
-  padding: 72px 16px 28px;
+  padding: 72px 14px 92px;
 }
 
 .lightbox.active {
@@ -1225,18 +1225,16 @@ img {
   display: none;
 }
 
+/* Mobile: đặt 2 nút mũi tên cân đối phía dưới ảnh, vừa tầm ngón cái & không che ảnh */
 .lightbox__nav {
   position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  border: 1px solid rgba(232, 212, 139, 0.3);
-  background: rgba(24, 16, 12, 0.68);
+  border: 1px solid rgba(232, 212, 139, 0.35);
+  background: rgba(34, 22, 16, 0.82);
   color: var(--color-white);
-  font-size: 1.9rem;
-  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1246,11 +1244,11 @@ img {
 }
 
 .lightbox__nav--prev {
-  left: 12px;
+  left: calc(50% - 62px);
 }
 
 .lightbox__nav--next {
-  right: 12px;
+  right: calc(50% - 62px);
 }
 
 .lightbox__nav:hover {
@@ -1259,6 +1257,10 @@ img {
 }
 
 /* Chế độ xem 1 ảnh đơn (từ nút ảnh nổi): ẩn mũi tên & bộ đếm, mở rộng tối đa */
+.lightbox--single {
+  padding-bottom: 36px;
+}
+
 .lightbox--single .lightbox__nav,
 .lightbox--single .lightbox__counter {
   display: none;
@@ -1279,7 +1281,7 @@ img {
 
 @media (min-width: 768px) {
   .lightbox {
-    padding: 76px 76px 32px;
+    padding: 72px 84px 72px;
   }
 
   .lightbox__topbar {
@@ -1287,9 +1289,11 @@ img {
   }
 
   .lightbox__nav {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
     width: 48px;
     height: 48px;
-    font-size: 2.1rem;
   }
 
   .lightbox__nav--prev {
