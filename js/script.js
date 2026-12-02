@@ -202,41 +202,70 @@ document.addEventListener('DOMContentLoaded', function () {
     heroVisibilityObserver.observe(heroSection);
   }
 
+  var lightboxPrev = document.getElementById('lightboxPrev');
+  var lightboxNext = document.getElementById('lightboxNext');
+  var lightboxCounter = document.getElementById('lightboxCounter');
+  var currentGalleryIndex = 0;
+
+  function showGalleryItem(index) {
+    if (!galleryItems.length) return;
+    currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+    var item = galleryItems[currentGalleryIndex];
+    hydrateLazyImage(item);
+
+    var img = item.querySelector('img');
+    var caption = img ? (img.getAttribute('alt') || '') : (item.getAttribute('data-caption') || '');
+    var webpSource = item.querySelector('source[type="image/webp"]');
+    var imageSrc = '';
+
+    if (webpSource) {
+      imageSrc = webpSource.srcset || webpSource.getAttribute('data-srcset') || '';
+    }
+    if (!imageSrc && img) {
+      imageSrc = img.currentSrc || img.src || img.getAttribute('data-src') || '';
+    }
+
+    if (lightboxCounter) {
+      lightboxCounter.textContent = (currentGalleryIndex + 1) + ' / ' + galleryItems.length;
+    }
+
+    if (img && imageSrc && imageSrc.indexOf('data:image/svg+xml') !== 0) {
+      lightboxImage.src = imageSrc;
+      lightboxImage.alt = caption;
+      lightboxCaption.textContent = caption;
+    } else {
+      lightboxCaption.textContent = caption || 'Ảnh chưa được thêm';
+      lightboxImage.src = '';
+      lightboxImage.alt = '';
+    }
+
+    lightbox.classList.remove('lightbox--single');
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Khóa cuộn trang
+  }
+
+  // Mở Lightbox ở chế độ 1 ảnh đơn (cho nút ảnh nhóm nổi)
+  function openSingleLightbox(src, caption) {
+    if (!lightbox || !lightboxImage || !src) return;
+    lightboxImage.src = src;
+    lightboxImage.alt = caption || '';
+    if (lightboxCaption) {
+      lightboxCaption.textContent = caption || '';
+    }
+    lightbox.classList.add('lightbox--single', 'active');
+    document.body.style.overflow = 'hidden';
+  }
+
   // Mở lightbox khi nhấn vào ảnh
-  galleryItems.forEach(function (item) {
+  galleryItems.forEach(function (item, idx) {
     item.addEventListener('click', function () {
-      hydrateLazyImage(item);
-      var img = item.querySelector('img');
-      var caption = img ? (img.getAttribute('alt') || '') : (item.getAttribute('data-caption') || '');
-      var webpSource = item.querySelector('source[type="image/webp"]');
-      var imageSrc = '';
-
-      if (webpSource) {
-        imageSrc = webpSource.srcset || webpSource.getAttribute('data-srcset') || '';
-      }
-      if (!imageSrc && img) {
-        imageSrc = img.currentSrc || img.src || img.getAttribute('data-src') || '';
-      }
-
-      if (img && imageSrc && imageSrc.indexOf('data:image/svg+xml') !== 0) {
-        lightboxImage.src = imageSrc;
-        lightboxImage.alt = caption;
-        lightboxCaption.textContent = caption;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Khóa cuộn trang
-      } else {
-        lightboxCaption.textContent = caption || 'Ảnh chưa được thêm';
-        lightboxImage.src = '';
-        lightboxImage.alt = '';
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
+      showGalleryItem(idx);
     });
   });
 
   // Đóng lightbox
   function closeLightbox() {
-    lightbox.classList.remove('active');
+    lightbox.classList.remove('active', 'lightbox--single');
     document.body.style.overflow = '';
     lightboxImage.src = '';
   }
@@ -245,21 +274,122 @@ document.addEventListener('DOMContentLoaded', function () {
     lightboxClose.addEventListener('click', closeLightbox);
   }
 
-  // Đóng lightbox khi nhấn ra ngoài ảnh
-  if (lightbox) {
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) {
-        closeLightbox();
-      }
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', function (e) {
+      e.stopPropagation();
+      showGalleryItem(currentGalleryIndex - 1);
     });
   }
 
-  // Đóng lightbox bằng phím Escape
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', function (e) {
+      e.stopPropagation();
+      showGalleryItem(currentGalleryIndex + 1);
+    });
+  }
+
+  // Đóng lightbox khi nhấn ra ngoài ảnh
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox || e.target.classList.contains('lightbox__stage')) {
+        closeLightbox();
+      }
+    });
+
+    // Hỗ trợ vuốt trái/phải chuyển ảnh trên điện thoại
+    var touchStartX = 0;
+    lightbox.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', function (e) {
+      if (!lightbox.classList.contains('active') || lightbox.classList.contains('lightbox--single')) return;
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        showGalleryItem(dx < 0 ? currentGalleryIndex + 1 : currentGalleryIndex - 1);
+      }
+    }, { passive: true });
+  }
+
+  // Đóng / chuyển ảnh bằng bàn phím (Escape, mũi tên trái/phải)
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+    if (!lightbox || !lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') {
       closeLightbox();
+    } else if (!lightbox.classList.contains('lightbox--single')) {
+      if (e.key === 'ArrowLeft') {
+        showGalleryItem(currentGalleryIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        showGalleryItem(currentGalleryIndex + 1);
+      }
     }
   });
+
+  /* ==========================================================
+     6B. FLOATING PHOTO BUTTON – Nút ảnh nhóm nổi + xem toàn cảnh
+     ========================================================== */
+  var floatingPhotoBtn     = document.getElementById('floatingPhotoBtn');
+  var floatingPhotoCard    = document.getElementById('floatingPhotoCard');
+  var floatingPhotoClose   = document.getElementById('floatingPhotoClose');
+  var floatingPhotoTrigger = document.getElementById('floatingPhotoTrigger');
+  var floatingPhotoImg     = document.getElementById('floatingPhotoImg');
+  var floatingPhotoCaption = document.getElementById('floatingPhotoCaption');
+
+  function setFloatingPhotoOpen(isOpen) {
+    if (!floatingPhotoBtn || !floatingPhotoCard) return;
+    if (isOpen && floatingPhotoImg) {
+      var realSrc = floatingPhotoImg.getAttribute('data-src');
+      if (realSrc) {
+        floatingPhotoImg.src = realSrc;
+        floatingPhotoImg.removeAttribute('data-src');
+      }
+    }
+    floatingPhotoCard.classList.toggle('open', isOpen);
+    floatingPhotoBtn.classList.toggle('active', isOpen);
+    floatingPhotoBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    floatingPhotoCard.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  }
+
+  if (floatingPhotoBtn && floatingPhotoCard) {
+    floatingPhotoBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setFloatingPhotoOpen(!floatingPhotoCard.classList.contains('open'));
+    });
+
+    if (floatingPhotoClose) {
+      floatingPhotoClose.addEventListener('click', function () {
+        setFloatingPhotoOpen(false);
+      });
+    }
+
+    if (floatingPhotoTrigger && floatingPhotoImg) {
+      floatingPhotoTrigger.addEventListener('click', function () {
+        var imgSrc = floatingPhotoImg.currentSrc || floatingPhotoImg.src;
+        var capText = floatingPhotoCaption ? floatingPhotoCaption.textContent.trim() : floatingPhotoImg.alt;
+        setFloatingPhotoOpen(false);
+        openSingleLightbox(imgSrc, capText);
+      });
+    }
+
+    // Đóng khung ảnh nhỏ khi chạm ra ngoài
+    document.addEventListener('click', function (e) {
+      if (floatingPhotoCard.classList.contains('open')) {
+        if (!floatingPhotoCard.contains(e.target) && !floatingPhotoBtn.contains(e.target)) {
+          setFloatingPhotoOpen(false);
+        }
+      }
+    });
+
+    // Đóng khung ảnh nhỏ bằng phím Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && floatingPhotoCard.classList.contains('open')) {
+        setFloatingPhotoOpen(false);
+      }
+    });
+  }
 
   /* ==========================================================
      7. SMOOTH SCROLL – Cuộn mượt cho anchor links
